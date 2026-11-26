@@ -251,7 +251,7 @@
     <!-- ========================================== -->
     <article id="it" lang="it">
       <span class="badge">Italiano</span>
-      <p><em>Ultimo aggiornamento: 19 novembre 2026</em></p>
+      <p><em>Ultimo aggiornamento: 26 novembre 2026</em></p>
       
       <p>Tratto è un'applicazione Android sviluppata come progetto indipendente. Questa informativa sulla privacy illustra in modo chiaro e trasparente come Tratto gestisce i dati sul tuo dispositivo.</p>
 
@@ -301,18 +301,22 @@
           <li>Viene inviata solo la coordinata geografica necessaria a ottenere previsioni, dati orari e qualità dell'aria.</li>
           <li>Non viene inviato alcun identificativo del dispositivo (né IMEI, né Android ID, né indirizzo email o nome).</li>
           <li>La richiesta è anonima e avviene unicamente quando il widget è attivo.</li>
+          <li><strong>Posizione del telefono (facoltativa).</strong> Se scegli «Usa la mia posizione» e concedi il permesso di posizione approssimativa (<code>ACCESS_COARSE_LOCATION</code>), Tratto legge la posizione approssimativa del telefono al posto della città scelta a mano, solo mentre è aperto e mai in background. Le coordinate vengono arrotondate a circa 1 km prima di essere salvate sul telefono e inviate a Open-Meteo. Per mostrare il nome della città, Tratto passa le stesse coordinate arrotondate al servizio di geocodifica di sistema del telefono, che può inviarle al suo fornitore (su molti telefoni Google) e le tratta secondo la sua informativa. La posizione non viene inviata ad altri. Puoi tornare alla città scelta a mano o revocare il permesso in qualsiasi momento.</li>
+          <li><strong>Avviso pioggia (facoltativo, spento di base).</strong> Se accendi «Avviso pioggia» e concedi le notifiche (<code>POST_NOTIFICATIONS</code>), Tratto chiede a Open-Meteo, circa una volta all'ora e anche in background, la probabilità di pioggia delle prossime ore per le coordinate già salvate (città scelta o posizione arrotondata a circa 1 km). In background Tratto non legge mai la posizione del telefono. La notifica viene creata sul telefono; spegnendo l'interruttore o rimuovendo il meteo il controllo si ferma.</li>
         </ul>
 
         <h3>E. Notizie del giorno (attive di serie, disattivabili)</h3>
-        <p>Quando l'interruttore <em>Notizie del giorno</em> (Impostazioni › Messaggio giornaliero) è acceso, Tratto scarica i titoli principali dal feed RSS pubblico di <strong>Google News</strong> (<code>https://news.google.com/rss</code>):</p>
+        <p>Quando l'interruttore <em>Notizie del giorno</em> (Impostazioni › Messaggio giornaliero) è acceso, Tratto funziona come un lettore di feed RSS: scarica i titoli dai feed RSS pubblici delle testate scelte da un catalogo integrato nell'app (editori nazionali del paese del telefono e, se la scegli, la tua regione). Tratto non usa Google News.</p>
         <ul>
-          <li>La richiesta HTTPS contiene solo la lingua e il paese impostati sul telefono e l'argomento scelto (per esempio Mondo o Tecnologia), per ricevere le notizie giuste. Non contiene identificativi del dispositivo, account, posizione o dati d'uso.</li>
-          <li>Come per ogni richiesta web, Google riceve l'indirizzo IP e i dati tecnici standard della connessione, trattati secondo l'informativa privacy di Google.</li>
-          <li>Il download avviene al massimo ogni 3 ore, quando si torna alla schermata home. I titoli (al massimo 15) restano solo nella memoria locale di Tratto e scadono dopo 12 ore.</li>
-          <li>Toccando una notizia, l'articolo si apre nel browser o nell'app predefinita passando da Google News: da quel momento valgono le informative di Google e del sito della notizia.</li>
-          <li>Con l'interruttore spento, Tratto non effettua alcuna richiesta a Google News.</li>
+          <li>Le richieste HTTPS vanno direttamente ai siti delle testate e non contengono identificativi del dispositivo, account, posizione o dati d'uso. Come per ogni richiesta web, quei siti ricevono l'indirizzo IP e i dati tecnici standard della connessione, trattati secondo le loro informative.</li>
+          <li>Il paese e la lingua del telefono (e il paese della SIM, se il primo non è nel catalogo) servono solo sul telefono per scegliere quali feed scaricare. La regione è proposta a partire dalla città già salvata per il meteo, usando il geocoder di sistema del telefono, e la puoi cambiare da «Fonti» nella pagina Notizie.</li>
+          <li>Tratto mostra solo titolo, fonte, ora, link e, se il feed la contiene, l'immagine indicata dalla testata nel feed stesso. Non legge le pagine degli articoli. Le notizie uguali di più fonti sono raggruppate sul telefono.</li>
+          <li>Il download avviene al massimo ogni ora, quando si torna alla schermata home. I titoli restano solo nella memoria locale di Tratto.</li>
+          <li>Toccando una notizia, l'articolo si apre nel browser o nell'app predefinita direttamente sul sito della testata: da quel momento vale l'informativa di quel sito.</li>
+          <li>Con l'interruttore spento, Tratto non scarica notizie.</li>
         </ul>
         <p><strong>Feed scelti da te.</strong> In Impostazioni › Messaggio giornaliero puoi aggiungere fino a 5 feed RSS o Atom incollandone il link. Tratto scarica quei feed solo se li aggiungi tu, con lo stesso ritmo (al massimo ogni 3 ore) e solo con le notizie accese. La richiesta va direttamente al sito del feed e non contiene identificativi, account, posizione o dati d'uso; come per ogni richiesta web, quel sito riceve l'indirizzo IP e i dati tecnici della connessione, trattati secondo la sua informativa. I link dei feed e i titoli scaricati restano solo sul telefono. Togliendo un feed, Tratto smette di scaricarlo.</p>
+        <p><strong>Pagina Notizie.</strong> Dalla scheda delle notizie si apre la pagina Notizie dentro Tratto: scarica gli stessi feed (le testate scelte per argomento, per esempio Economia o Salute, la regione e i tuoi feed) a ogni apertura e ogni 30 minuti mentre resta aperta. Quando un feed indica un'immagine per una notizia, Tratto la scarica in HTTPS dall'indirizzo scritto nel feed, di solito il sito della testata: quel sito riceve l'indirizzo IP e i dati tecnici della connessione. Le immagini restano solo in memoria finché Tratto è aperto. Per le notizie senza immagine Tratto mostra l'icona della testata: la scarica una sola volta in HTTPS dal sito della testata (l'icona indicata dalla testata, la sua <code>apple-touch-icon</code> o la sua favicon), che riceve l'indirizzo IP e i dati tecnici della connessione, e la conserva nella cache di Tratto sul telefono. La richiesta non contiene identificativi né dati d'uso.</p>
 
         <h3>F. Acquisti in-app</h3>
         <p>La versione attuale di Tratto non contiene acquisti in-app né donazioni e non usa Google Play Billing. Se verranno introdotti, questa informativa sarà aggiornata prima.</p>
@@ -355,7 +359,7 @@
     <!-- ========================================== -->
     <article id="en" lang="en">
       <span class="badge">English</span>
-      <p><em>Last updated: November 19, 2026</em></p>
+      <p><em>Last updated: November 26, 2026</em></p>
       
       <p>Tratto is an independent Android application. This privacy policy clearly explains how Tratto handles data on your device.</p>
 
@@ -405,18 +409,22 @@
           <li>Only the geographic coordinate required to retrieve forecasts, hourly data and air quality is sent.</li>
           <li>Zero device identifiers (no IMEI, no Android ID, no email address, no name) are transmitted.</li>
           <li>The request is anonymous and occurs only when the widget is actively enabled.</li>
+          <li><strong>Phone location (optional).</strong> If you choose “Use my location” and grant the approximate location permission (<code>ACCESS_COARSE_LOCATION</code>), Tratto reads the phone's approximate location instead of a city chosen by hand, only while it is open and never in the background. Coordinates are rounded to about 1 km before they are saved on the phone and sent to Open-Meteo. To show the city name, Tratto passes the same rounded coordinates to the phone's system geocoding service, which may send them to its provider (Google on many phones) and handles them under its own privacy policy. The location is not sent to anyone else. You can go back to a hand-picked city or revoke the permission at any time.</li>
+          <li><strong>Rain alert (optional, off by default).</strong> If you turn on “Rain alert” and allow notifications (<code>POST_NOTIFICATIONS</code>), Tratto asks Open-Meteo about once an hour, also in the background, for the chance of rain in the next hours at the coordinates already saved (the chosen city or the position rounded to about 1 km). In the background Tratto never reads the phone's location. The notification is created on the phone; turning the switch off or removing the weather stops the check.</li>
         </ul>
 
         <h3>E. Daily News (on by default, can be switched off)</h3>
-        <p>When the <em>Daily news</em> switch (Settings › Daily message) is on, Tratto downloads the top headlines from the public <strong>Google News</strong> RSS feed (<code>https://news.google.com/rss</code>):</p>
+        <p>When the <em>Daily news</em> switch (Settings › Daily message) is on, Tratto works as an RSS feed reader: it downloads headlines from the public RSS feeds of the news outlets chosen from a catalog built into the app (national outlets of the phone's country and, if you pick it, your region). Tratto does not use Google News.</p>
         <ul>
-          <li>Only the language and country set on the phone and the chosen topic (for example World or Technology) are sent, to receive the right news. No device identifiers, accounts, location, or usage data are included.</li>
-          <li>As with any web request, Google receives the IP address and standard technical connection data, handled under Google's privacy policy.</li>
-          <li>Headlines are downloaded at most every 3 hours, when you return to the home screen. Up to 15 headlines are kept only in Tratto's local storage and expire after 12 hours.</li>
-          <li>Tapping a headline opens the article in your browser or default app via Google News; from then on, the privacy policies of Google and of the news site apply.</li>
-          <li>With the switch off, Tratto makes no requests to Google News.</li>
+          <li>HTTPS requests go straight to the outlets' sites and carry no device identifiers, accounts, location, or usage data. Like any web request, those sites receive the IP address and standard technical connection data, handled under their own privacy policies.</li>
+          <li>The phone's country and language (and the SIM's country, if the first is not in the catalog) are used only on the phone to pick which feeds to download. The region is suggested from the city already saved for the weather, using the phone's system geocoder, and you can change it from “Sources” on the News page.</li>
+          <li>Tratto shows only the title, source, time, link and, when the feed contains it, the picture the outlet named in the feed itself. It does not read article pages. The same story from several sources is grouped on the phone.</li>
+          <li>Headlines are downloaded at most every hour, when you return to the home screen. They stay only in Tratto's local storage.</li>
+          <li>Tapping a headline opens the article in your browser or default app straight on the outlet's site; from then on, that site's privacy policy applies.</li>
+          <li>With the switch off, Tratto downloads no news.</li>
         </ul>
         <p><strong>Feeds you choose.</strong> In Settings › Daily message you can add up to 5 RSS or Atom feeds by pasting their link. Tratto downloads those feeds only if you add them, at the same pace (at most every 3 hours) and only with news switched on. The request goes straight to the feed's site and carries no identifiers, accounts, location, or usage data; like any web request, that site receives the IP address and technical connection data, handled under its own privacy policy. Feed links and downloaded headlines stay only on the phone. Removing a feed stops its downloads.</p>
+        <p><strong>News page.</strong> The news card opens the News page inside Tratto: it downloads the same feeds (the chosen outlets by topic, for example Business or Health, the region and your feeds) each time it opens and every 30 minutes while it stays open. When a feed names a picture for a headline, Tratto downloads it over HTTPS from the address in the feed, usually the outlet's site: that site receives the IP address and technical connection data. Pictures stay only in memory while Tratto runs. For headlines without a picture Tratto shows the outlet's icon: it downloads it once over HTTPS from the outlet's site (the icon the outlet publishes, its <code>apple-touch-icon</code> or its favicon), which receives the IP address and technical connection data, and keeps it in Tratto's cache on the phone. The request carries no identifiers or usage data.</p>
 
         <h3>F. In-App Purchases</h3>
         <p>The current version of Tratto has no in-app purchases or tips and does not use Google Play Billing. If they are introduced, this policy will be updated first.</p>

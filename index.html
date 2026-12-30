@@ -251,12 +251,12 @@
     <!-- ========================================== -->
     <article id="it" lang="it">
       <span class="badge">Italiano</span>
-      <p><em>Ultimo aggiornamento: 8 dicembre 2026</em></p>
+      <p><em>Ultimo aggiornamento: 30 dicembre 2026</em></p>
       
       <p>Tratto è un'applicazione Android sviluppata come progetto indipendente. Questa informativa sulla privacy illustra in modo chiaro e trasparente come Tratto gestisce i dati sul tuo dispositivo.</p>
 
       <div class="summary-card">
-        <strong>In breve:</strong> Tratto rispetta pienamente la tua privacy. Nessun dato personale o statistica di utilizzo viene inviato fuori dal tuo telefono. Non ci sono tracker, non c'è telemetria e non c'è alcuna pubblicità, mai.
+        <strong>In breve:</strong> Tratto non ha server e allo sviluppatore non arriva nessun dato in automatico. Le app che usi, i contatti, ciò che scrivi e ciò che Tratto impara restano sul telefono. Niente pubblicità né tracker. Escono dal telefono solo le richieste che servono alle funzioni: la libreria di Google per la scrittura manda a Google dati tecnici sul proprio funzionamento, con un identificativo dell'installazione e mai ciò che scrivi (punto 2.A); le notizie, accese di serie, si scaricano dai siti delle testate, che vedono il tuo indirizzo IP (punto 2.E); il meteo, solo se lo attivi, manda a Open-Meteo la città che cerchi e le coordinate del luogo scelto o della tua posizione arrotondata a circa 1 km (punto 2.D). Se il backup di Android è attivo, impostazioni e dati appresi finiscono anche nel backup del tuo account Google (punto 4).
       </div>
 
       <section>
@@ -268,13 +268,16 @@
 
       <section>
         <h2>2. Tipologie di dati e gestione sul dispositivo</h2>
-        <p>Tratto non gestisce alcun server proprietario, non possiede database remoti e non raccoglie dati personali. Tutte le funzionalità del launcher operano localmente (on-device):</p>
+        <p>Tratto non gestisce alcun server proprietario e non possiede database remoti: allo sviluppatore non arriva nessun dato in automatico. Le funzioni del launcher lavorano sul telefono; le sole richieste di rete sono quelle descritte qui sotto.</p>
 
         <h3>A. Riconoscimento della scrittura (Tratto e gesti)</h3>
         <p>I tratti disegnati sul canvas vengono analizzati in memoria locale tramite la libreria on-device <strong>Google ML Kit Digital Ink Recognition</strong>.</p>
         <ul>
           <li>L'elaborazione del gesto avviene istantaneamente e interamente sul dispositivo.</li>
           <li>I tratti grafici non vengono salvati su file né inviati su server remoti.</li>
+          <li>Al primo uso di una lingua di scrittura, ML Kit scarica da Google il modello di riconoscimento; come per ogni richiesta web, Google riceve l'indirizzo IP.</li>
+          <li>Come ogni app che usa ML Kit, la libreria invia a Google, via HTTPS, dati tecnici sul proprio funzionamento a fini di diagnostica e statistiche d'uso: informazioni sul dispositivo (produttore, modello, versione di Android) e sull'app (nome del pacchetto, versione), un identificativo per installazione, metriche di prestazione (per esempio i tempi), configurazione della libreria, dimensione di input e output, tipo di evento (per esempio avvio o download del modello), codici di errore e le lingue di scrittura configurate. Non sono inclusi i tratti, le lettere scritte, i nomi delle app né i contatti. Google dichiara di non trasferire questi dati a terzi. Fonte: <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit, Data disclosure</a>.</li>
+          <li><strong>La firma (facoltativa, spenta di base):</strong> se la accendi in <em>Impostazioni › Scrittura e gesti</em>, dopo la prima lettera e una breve sosta compaiono fino a tre app attorno al dito. Tratto ricorda sul telefono in quale direzione hai scelto ogni app per ogni lettera; questo dato è escluso dai backup.</li>
         </ul>
 
         <h3>B. Elenco delle applicazioni e dati di utilizzo</h3>
@@ -284,22 +287,23 @@
           <li>Se il permesso non viene concesso, Tratto funziona regolarmente contando solo le aperture effettuate all'interno del launcher stesso.</li>
           <li>Se l'utente concede l'"Accesso alle notifiche" (facoltativo, disattivato di serie), Tratto conta in locale quante notifiche ha ogni app per mostrarne il numero sull'icona. Legge solo da quale app arriva una notifica e quante sono: i testi non vengono salvati, mostrati o inviati, e il conteggio sparisce con la notifica. L'accesso si revoca in qualsiasi momento dalle impostazioni di Android.</li>
           <li>Tratto tiene sul telefono un registro tecnico di diagnostica (al massimo 200 KB): modello e versione del telefono, avvii e chiusure del launcher, errori e motivi per cui Android lo ha chiuso. Non contiene le lettere scritte, i nomi delle app o i contatti. Non viene mai inviato da solo: parte solo se l'utente sceglie «Invia registro di diagnostica» in Impostazioni Tratto › Informazioni e privacy e decide lui con quale app e a chi mandarlo. Si cancella con i dati di Tratto.</li>
-          <li>Tutti i conteggi, le associazioni di orario, le preferenze di ordinamento e gli alias personalizzati risiedono esclusivamente nei file <code>SharedPreferences</code> protetti nella sandbox locale dell'applicazione.</li>
+          <li>Tutti i conteggi, le associazioni di orario, le preferenze di ordinamento e gli alias personalizzati sono salvati nei file <code>SharedPreferences</code> protetti nella sandbox locale dell'applicazione. Tratto non li invia a nessuno; il backup di Android può includerli (punto 4).</li>
         </ul>
 
         <h3>C. Contatti della rubrica (Opzionale)</h3>
         <p>Se l'utente attiva la ricerca dei contatti nelle impostazioni di Tratto e concede i permessi di lettura contatti (<code>READ_CONTACTS</code>), Tratto interroga la rubrica di Android in locale:</p>
         <ul>
           <li>I nomi, i numeri, gli indirizzi email e i profili chat dei contatti sono letti in locale per visualizzare i risultati corrispondenti alle lettere disegnate. Le chiamate partono direttamente con il permesso <code>CALL_PHONE</code>, richiesto al primo utilizzo; se negato, si apre il tastierino. Le chat si aprono in WhatsApp o Telegram quando il contatto li usa, altrimenti negli SMS. Le email si aprono nell’app di posta.</li>
-          <li>Nessun contatto, numero di telefono o indirizzo viene memorizzato in modo permanente da Tratto, né inviato all'esterno del dispositivo.</li>
+          <li>Nessun contatto, numero di telefono o indirizzo viene memorizzato in modo permanente da Tratto, né inviato all'esterno del dispositivo. Se usi la firma per aprire un contatto, Tratto salva sul telefono solo la chiave interna con cui Android identifica quel contatto, per ricordarne la direzione; questo dato è escluso dai backup.</li>
         </ul>
 
         <h3>D. Servizio Meteo (Opzionale)</h3>
         <p>Se l'utente attiva e configura il widget meteo, Tratto effettua richieste HTTPS alle API di <strong>Open-Meteo</strong> (<code>https://api.open-meteo.com</code> per le previsioni e <code>https://air-quality-api.open-meteo.com</code> per la qualità dell'aria):</p>
         <ul>
-          <li>Viene inviata solo la coordinata geografica necessaria a ottenere previsioni, dati orari e qualità dell'aria.</li>
-          <li>Non viene inviato alcun identificativo del dispositivo (né IMEI, né Android ID, né indirizzo email o nome).</li>
-          <li>La richiesta è anonima e avviene unicamente quando il widget è attivo.</li>
+          <li>Il meteo resta spento finché non scegli una città o «Usa la mia posizione».</li>
+          <li>Ricerca della città (<code>https://geocoding-api.open-meteo.com</code>): il testo che scrivi e la lingua del telefono.</li>
+          <li>Previsioni e qualità dell'aria, al massimo ogni 30 minuti con Tratto aperto e quando apri il meteo a schermo intero: le coordinate del luogo scelto (e delle città che aggiungi nel meteo a schermo intero), oppure la posizione arrotondata descritta sotto.</li>
+          <li>Non viene inviato alcun identificativo del dispositivo (né IMEI, né Android ID, né indirizzo email o nome). Come ogni richiesta web, Open-Meteo riceve l'indirizzo IP e un'intestazione tecnica con la versione di Tratto e di Android.</li>
           <li><strong>Posizione del telefono (facoltativa).</strong> Se scegli «Usa la mia posizione» e concedi il permesso di posizione approssimativa (<code>ACCESS_COARSE_LOCATION</code>), Tratto legge la posizione approssimativa del telefono al posto della città scelta a mano, solo mentre è aperto e mai in background. Le coordinate vengono arrotondate a circa 1 km prima di essere salvate sul telefono e inviate a Open-Meteo. Per mostrare il nome della città, Tratto passa le stesse coordinate arrotondate al servizio di geocodifica di sistema del telefono, che può inviarle al suo fornitore (su molti telefoni Google) e le tratta secondo la sua informativa. La posizione non viene inviata ad altri. Puoi tornare alla città scelta a mano o revocare il permesso in qualsiasi momento.</li>
           <li><strong>Avviso pioggia (facoltativo, spento di base).</strong> Se accendi «Avviso pioggia» e concedi le notifiche (<code>POST_NOTIFICATIONS</code>), Tratto chiede a Open-Meteo, circa una volta all'ora e anche in background, la probabilità di pioggia delle prossime ore per le coordinate già salvate (città scelta o posizione arrotondata a circa 1 km). In background Tratto non legge mai la posizione del telefono. La notifica viene creata sul telefono; spegnendo l'interruttore o rimuovendo il meteo il controllo si ferma.</li>
         </ul>
@@ -307,14 +311,14 @@
         <h3>E. Notizie del giorno (attive di serie, disattivabili)</h3>
         <p>Quando l'interruttore <em>Notizie del giorno</em> (Impostazioni › Messaggio giornaliero) è acceso, Tratto funziona come un lettore di feed RSS: scarica i titoli dai feed RSS pubblici delle testate scelte da un catalogo integrato nell'app (editori nazionali del paese del telefono e, se la scegli, la tua regione). Tratto non usa Google News.</p>
         <ul>
-          <li>Le richieste HTTPS vanno direttamente ai siti delle testate e non contengono identificativi del dispositivo, account, posizione o dati d'uso. Come per ogni richiesta web, quei siti ricevono l'indirizzo IP e i dati tecnici standard della connessione, trattati secondo le loro informative.</li>
+          <li>Le richieste HTTPS vanno direttamente ai siti delle testate e non contengono identificativi del dispositivo, account, posizione o dati d'uso. Come per ogni richiesta web, quei siti ricevono l'indirizzo IP e i dati tecnici standard della connessione (compresa l'intestazione standard di Android con modello del telefono e versione di Android), trattati secondo le loro informative.</li>
           <li>Il paese e la lingua del telefono (e il paese della SIM, se il primo non è nel catalogo) servono solo sul telefono per scegliere quali feed scaricare. La regione è proposta a partire dalla città già salvata per il meteo, usando il geocoder di sistema del telefono, e la puoi cambiare da «Fonti» nella pagina Notizie.</li>
           <li>Tratto mostra solo titolo, fonte, ora, link e, se il feed la contiene, l'immagine indicata dalla testata nel feed stesso. Non legge le pagine degli articoli. Le notizie uguali di più fonti sono raggruppate sul telefono.</li>
           <li>Il download avviene al massimo ogni ora, quando si torna alla schermata home. I titoli restano solo nella memoria locale di Tratto.</li>
           <li>Toccando una notizia, l'articolo si apre nel browser o nell'app predefinita direttamente sul sito della testata: da quel momento vale l'informativa di quel sito.</li>
           <li>Con l'interruttore spento, Tratto non scarica notizie.</li>
         </ul>
-        <p><strong>Feed scelti da te.</strong> In Impostazioni › Messaggio giornaliero puoi aggiungere fino a 5 feed RSS o Atom incollandone il link. Tratto scarica quei feed solo se li aggiungi tu, con lo stesso ritmo (al massimo ogni 3 ore) e solo con le notizie accese. La richiesta va direttamente al sito del feed e non contiene identificativi, account, posizione o dati d'uso; come per ogni richiesta web, quel sito riceve l'indirizzo IP e i dati tecnici della connessione, trattati secondo la sua informativa. I link dei feed e i titoli scaricati restano solo sul telefono. Togliendo un feed, Tratto smette di scaricarlo.</p>
+        <p><strong>Feed scelti da te.</strong> In Impostazioni › Messaggio giornaliero puoi aggiungere fino a 5 feed RSS o Atom incollandone il link. Tratto scarica quei feed solo se li aggiungi tu, con lo stesso ritmo (al massimo ogni ora) e solo con le notizie accese. La richiesta va direttamente al sito del feed e non contiene identificativi, account, posizione o dati d'uso; come per ogni richiesta web, quel sito riceve l'indirizzo IP e i dati tecnici della connessione, trattati secondo la sua informativa. I link dei feed e i titoli scaricati restano sul telefono; i link possono finire nel backup di Android (punto 4). Togliendo un feed, Tratto smette di scaricarlo.</p>
         <p><strong>Pagina Notizie.</strong> Dalla scheda delle notizie si apre la pagina Notizie dentro Tratto: scarica gli stessi feed (le testate scelte per argomento, per esempio Economia o Salute, la regione e i tuoi feed) a ogni apertura e ogni 30 minuti mentre resta aperta. Quando un feed indica un'immagine per una notizia, Tratto la scarica in HTTPS dall'indirizzo scritto nel feed, di solito il sito della testata: quel sito riceve l'indirizzo IP e i dati tecnici della connessione. Le immagini restano solo in memoria finché Tratto è aperto. Per le notizie senza immagine Tratto mostra l'icona della testata: la scarica una sola volta in HTTPS dal sito della testata (l'icona indicata dalla testata, la sua <code>apple-touch-icon</code> o la sua favicon), che riceve l'indirizzo IP e i dati tecnici della connessione, e la conserva nella cache di Tratto sul telefono. La richiesta non contiene identificativi né dati d'uso.</p>
 
         <h3>F. Acquisti in-app</h3>
@@ -325,17 +329,17 @@
         <h2>3. Pubblicità e tracciamento</h2>
         <ul>
           <li><strong>Zero annunci:</strong> Tratto non contiene banner, interruzioni video o annunci sponsorizzati di alcun tipo.</li>
-          <li><strong>Zero SDK di profilazione o telemetria:</strong> Tratto non include SDK di tracciamento o analisi (come Google Analytics, Firebase Analytics, Facebook SDK, Adjust, AppsFlyer o simili).</li>
+          <li><strong>Zero SDK di profilazione:</strong> Tratto non include SDK di tracciamento, pubblicità o analisi (come Google Analytics, Firebase Analytics, Facebook SDK, Adjust, AppsFlyer o simili). L'unico invio automatico di dati tecnici sul funzionamento è quello della libreria ML Kit descritto al punto 2.A.</li>
         </ul>
       </section>
 
       <section id="cancellazione-dati">
         <h2>4. Conservazione ed eliminazione dei dati</h2>
-        <p>Poiché tutti i dati risiedono unicamente nella memoria locale del tuo telefono:</p>
+        <p>I dati di Tratto sono salvati nella memoria locale del tuo telefono. Se nel telefono è attivo il backup di Android (Impostazioni di Android › Google › Backup), Android può copiare impostazioni e dati appresi di Tratto nel backup del tuo account Google, cifrato e gestito da Google, e rimetterli quando cambi telefono. Restano sempre fuori: il codice delle app nascoste, le direzioni della firma e il registro diagnostico.</p>
         <ul>
           <li>Puoi cancellare tutti i dati appresi, le impostazioni e la cronologia delle scelte in qualsiasi momento andando in <em>Impostazioni di Android › App › Tratto › Spazio di archiviazione e cache › Cancella dati</em>.</li>
           <li>La disinstallazione dell'applicazione dal dispositivo elimina automaticamente e definitivamente ogni dato e file locale associato a Tratto.</li>
-          <li>Tratto non conserva dati su server remoti, pertanto non è necessaria alcuna richiesta di cancellazione remota di account. Per qualsiasi supporto puoi comunque contattare: <a href="mailto:trattolauncher@gmail.com">trattolauncher@gmail.com</a>.</li>
+          <li>Un eventuale backup di Android si gestisce e si cancella dall'account Google. Tratto non ha account né server, quindi non ha dati da cancellare a distanza; i dati tecnici inviati da ML Kit sono gestiti da Google. Per qualsiasi supporto puoi comunque contattare: <a href="mailto:trattolauncher@gmail.com">trattolauncher@gmail.com</a>.</li>
         </ul>
       </section>
 
@@ -358,12 +362,12 @@
     <!-- ========================================== -->
     <article id="en" lang="en">
       <span class="badge">English</span>
-      <p><em>Last updated: December 8, 2026</em></p>
+      <p><em>Last updated: December 30, 2026</em></p>
       
       <p>Tratto is an independent Android application. This privacy policy clearly explains how Tratto handles data on your device.</p>
 
       <div class="summary-card">
-        <strong>Summary:</strong> Tratto is built with a strict privacy-first approach. No personal data, contacts, or app usage statistics are ever collected, monitored, or transmitted to external servers. There are no advertising SDKs, no trackers, and no telemetry of any kind.
+        <strong>Summary:</strong> Tratto has no servers and no data reaches the developer automatically. The apps you use, your contacts, what you write and what Tratto learns stay on the phone. No ads, no trackers. Only the requests that features need leave the phone: Google's handwriting library sends Google technical data about its own operation, with an installation identifier and never what you write (point 2.A); the news, on by default, is downloaded from the publishers' sites, which see your IP address (point 2.E); the weather, only if you turn it on, sends Open-Meteo the city you search for and the coordinates of the chosen place or of your position rounded to about 1 km (point 2.D). If Android backup is on, settings and learned data are also stored in your Google account backup (point 4).
       </div>
 
       <section>
@@ -375,13 +379,16 @@
 
       <section>
         <h2>2. Data Types and On-Device Processing</h2>
-        <p>Tratto operates without any proprietary backend servers or remote databases. All launcher features operate strictly on-device:</p>
+        <p>Tratto has no backend servers or remote databases: no data reaches the developer automatically. Launcher features work on the phone; the only network requests are those described below.</p>
 
         <h3>A. On-Device Handwriting Recognition</h3>
         <p>Drawn strokes and letters are analyzed in local memory using the on-device <strong>Google ML Kit Digital Ink Recognition</strong> library.</p>
         <ul>
           <li>Gesture recognition executes immediately and entirely on your device.</li>
           <li>Drawing strokes are never saved to storage and are never uploaded to remote servers.</li>
+          <li>The first time a handwriting language is used, ML Kit downloads its recognition model from Google; like any web request, Google receives the IP address.</li>
+          <li>Like every app using ML Kit, the library sends Google, over HTTPS and for diagnostics and usage analytics, technical data about its own operation: device information (manufacturer, model, Android version), app information (package name, version), a per-installation identifier, performance metrics, library configuration, input and output size, event types (such as initialisation or model download), error codes and the configured handwriting languages. Strokes, written letters, app names and contacts are not included. Google states it does not transfer this data to third parties. Source: <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.</li>
+          <li><strong>Signature (optional, off by default):</strong> when switched on in <em>Settings › Writing and gestures</em>, a short hold after the first letter shows up to three apps around the finger. Tratto remembers on the phone which direction you chose for each app and letter; this is excluded from backups.</li>
         </ul>
 
         <h3>B. Application List and Usage Statistics</h3>
@@ -391,22 +398,23 @@
           <li>If the permission is not granted, Tratto operates normally by counting launches performed directly inside the launcher.</li>
           <li>If the user grants the optional "Notification access" (off by default), Tratto counts on the device how many notifications each app has, to show that number on its icon. It reads only which app a notification comes from and how many there are: notification text is never stored, shown, or sent, and the count disappears with the notification. Access can be revoked at any time in Android settings.</li>
           <li>Tratto keeps a technical diagnostic log on the phone (at most 200 KB): phone model and version, launcher starts and stops, errors and the reasons Android closed it. It does not contain the letters written, app names or contacts. It is never sent on its own: it leaves the phone only if the user chooses "Send diagnostic log" in Tratto settings › About and privacy and picks the app and the recipient. It is deleted with Tratto's data.</li>
-          <li>All counts, hourly associations, sorting preferences, and custom aliases reside strictly in private <code>SharedPreferences</code> within the app sandbox.</li>
+          <li>All counts, hourly associations, sorting preferences, and custom aliases are stored in private <code>SharedPreferences</code> within the app sandbox. Tratto sends them to no one; Android backup may include them (point 4).</li>
         </ul>
 
         <h3>C. Device Contacts (Optional)</h3>
         <p>If the user enables contact search in Tratto settings and grants the contact read permission (<code>READ_CONTACTS</code>), Tratto queries the Android system contacts provider locally:</p>
         <ul>
           <li>Contact names, phone numbers, email addresses and chat profiles are read locally to match handwritten letters. Calls start directly with <code>CALL_PHONE</code> permission, requested on first use; if denied, the dialer opens. Chats open in WhatsApp or Telegram when the contact uses them, otherwise in the SMS app. Emails open in the mail app.</li>
-          <li>No contacts, phone numbers, or addresses are permanently saved by Tratto or sent outside the device.</li>
+          <li>No contacts, phone numbers, or addresses are permanently saved by Tratto or sent outside the device. If you open a contact with Signature, Tratto keeps on the phone only Android's internal key for that contact, to remember its direction; it is excluded from backups.</li>
         </ul>
 
         <h3>D. Weather Service (Optional)</h3>
         <p>If the user activates the weather widget, Tratto sends HTTPS requests to the <strong>Open-Meteo</strong> APIs (<code>https://api.open-meteo.com</code> for forecasts and <code>https://air-quality-api.open-meteo.com</code> for air quality):</p>
         <ul>
-          <li>Only the geographic coordinate required to retrieve forecasts, hourly data and air quality is sent.</li>
-          <li>Zero device identifiers (no IMEI, no Android ID, no email address, no name) are transmitted.</li>
-          <li>The request is anonymous and occurs only when the widget is actively enabled.</li>
+          <li>The weather stays off until you choose a city or “Use my location”.</li>
+          <li>City search (<code>https://geocoding-api.open-meteo.com</code>): the text you type and the phone's language.</li>
+          <li>Forecasts and air quality, at most every 30 minutes while Tratto is open and when you open the full-screen weather: the coordinates of the chosen place (and of the cities you add in the full-screen weather), or the rounded position described below.</li>
+          <li>Zero device identifiers (no IMEI, no Android ID, no email address, no name) are transmitted. Like any web request, Open-Meteo receives the IP address and a technical header with the Tratto and Android versions.</li>
           <li><strong>Phone location (optional).</strong> If you choose “Use my location” and grant the approximate location permission (<code>ACCESS_COARSE_LOCATION</code>), Tratto reads the phone's approximate location instead of a city chosen by hand, only while it is open and never in the background. Coordinates are rounded to about 1 km before they are saved on the phone and sent to Open-Meteo. To show the city name, Tratto passes the same rounded coordinates to the phone's system geocoding service, which may send them to its provider (Google on many phones) and handles them under its own privacy policy. The location is not sent to anyone else. You can go back to a hand-picked city or revoke the permission at any time.</li>
           <li><strong>Rain alert (optional, off by default).</strong> If you turn on “Rain alert” and allow notifications (<code>POST_NOTIFICATIONS</code>), Tratto asks Open-Meteo about once an hour, also in the background, for the chance of rain in the next hours at the coordinates already saved (the chosen city or the position rounded to about 1 km). In the background Tratto never reads the phone's location. The notification is created on the phone; turning the switch off or removing the weather stops the check.</li>
         </ul>
@@ -414,14 +422,14 @@
         <h3>E. Daily News (on by default, can be switched off)</h3>
         <p>When the <em>Daily news</em> switch (Settings › Daily message) is on, Tratto works as an RSS feed reader: it downloads headlines from the public RSS feeds of the news outlets chosen from a catalog built into the app (national outlets of the phone's country and, if you pick it, your region). Tratto does not use Google News.</p>
         <ul>
-          <li>HTTPS requests go straight to the outlets' sites and carry no device identifiers, accounts, location, or usage data. Like any web request, those sites receive the IP address and standard technical connection data, handled under their own privacy policies.</li>
+          <li>HTTPS requests go straight to the outlets' sites and carry no device identifiers, accounts, location, or usage data. Like any web request, those sites receive the IP address and standard technical connection data (including Android's standard header with the phone model and Android version), handled under their own privacy policies.</li>
           <li>The phone's country and language (and the SIM's country, if the first is not in the catalog) are used only on the phone to pick which feeds to download. The region is suggested from the city already saved for the weather, using the phone's system geocoder, and you can change it from “Sources” on the News page.</li>
           <li>Tratto shows only the title, source, time, link and, when the feed contains it, the picture the outlet named in the feed itself. It does not read article pages. The same story from several sources is grouped on the phone.</li>
           <li>Headlines are downloaded at most every hour, when you return to the home screen. They stay only in Tratto's local storage.</li>
           <li>Tapping a headline opens the article in your browser or default app straight on the outlet's site; from then on, that site's privacy policy applies.</li>
           <li>With the switch off, Tratto downloads no news.</li>
         </ul>
-        <p><strong>Feeds you choose.</strong> In Settings › Daily message you can add up to 5 RSS or Atom feeds by pasting their link. Tratto downloads those feeds only if you add them, at the same pace (at most every 3 hours) and only with news switched on. The request goes straight to the feed's site and carries no identifiers, accounts, location, or usage data; like any web request, that site receives the IP address and technical connection data, handled under its own privacy policy. Feed links and downloaded headlines stay only on the phone. Removing a feed stops its downloads.</p>
+        <p><strong>Feeds you choose.</strong> In Settings › Daily message you can add up to 5 RSS or Atom feeds by pasting their link. Tratto downloads those feeds only if you add them, at the same pace (at most every hour) and only with news switched on. The request goes straight to the feed's site and carries no identifiers, accounts, location, or usage data; like any web request, that site receives the IP address and technical connection data, handled under its own privacy policy. Feed links and downloaded headlines stay on the phone; the links may be included in Android backup (point 4). Removing a feed stops its downloads.</p>
         <p><strong>News page.</strong> The news card opens the News page inside Tratto: it downloads the same feeds (the chosen outlets by topic, for example Business or Health, the region and your feeds) each time it opens and every 30 minutes while it stays open. When a feed names a picture for a headline, Tratto downloads it over HTTPS from the address in the feed, usually the outlet's site: that site receives the IP address and technical connection data. Pictures stay only in memory while Tratto runs. For headlines without a picture Tratto shows the outlet's icon: it downloads it once over HTTPS from the outlet's site (the icon the outlet publishes, its <code>apple-touch-icon</code> or its favicon), which receives the IP address and technical connection data, and keeps it in Tratto's cache on the phone. The request carries no identifiers or usage data.</p>
 
         <h3>F. In-App Purchases</h3>
@@ -432,17 +440,17 @@
         <h2>3. Advertising and Tracking</h2>
         <ul>
           <li><strong>Zero Ads:</strong> Tratto contains no banner ads, interstitial video ads, or sponsored placements.</li>
-          <li><strong>Zero Tracking / Telemetry SDKs:</strong> Tratto contains no profiling or analytics SDKs (such as Google Analytics, Firebase Analytics, Facebook SDK, Adjust, AppsFlyer, or similar).</li>
+          <li><strong>Zero profiling SDKs:</strong> Tratto contains no tracking, advertising or analytics SDKs (such as Google Analytics, Firebase Analytics, Facebook SDK, Adjust, AppsFlyer, or similar). The only automatic sending of technical operating data is the ML Kit library's, described in point 2.A.</li>
         </ul>
       </section>
 
       <section id="data-deletion">
         <h2>4. Data Storage and Deletion</h2>
-        <p>Because all data resides exclusively in your device's local memory:</p>
+        <p>Tratto's data is stored in your phone's local memory. If Android backup is on (Android Settings › Google › Backup), Android may copy Tratto's settings and learned data into your Google account backup, encrypted and managed by Google, and restore them on a new phone. The hidden-apps code, Signature directions and the diagnostic log are always excluded.</p>
         <ul>
           <li>You can delete all learned data, preferences, and launcher history at any time via <em>Android Settings › Apps › Tratto › Storage &amp; cache › Clear storage</em>.</li>
           <li>Uninstalling the app immediately and permanently deletes all local data and files associated with Tratto.</li>
-          <li>Tratto stores zero user data on remote servers, so no remote account deletion request is necessary. For questions or support, you can contact: <a href="mailto:trattolauncher@gmail.com">trattolauncher@gmail.com</a>.</li>
+          <li>An Android backup is managed and deleted from your Google account. Tratto has no accounts or servers, so it holds no data to delete remotely; the technical data sent by ML Kit is handled by Google. For questions or support, you can contact: <a href="mailto:trattolauncher@gmail.com">trattolauncher@gmail.com</a>.</li>
         </ul>
       </section>
 

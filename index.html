@@ -256,7 +256,7 @@
       <p>Tratto è un'applicazione Android sviluppata come progetto indipendente. Questa informativa sulla privacy illustra in modo chiaro e trasparente come Tratto gestisce i dati sul tuo dispositivo.</p>
 
       <div class="summary-card">
-        <strong>In breve:</strong> Tratto non ha server e allo sviluppatore non arriva nessun dato in automatico. Le app che usi, i contatti, ciò che scrivi e ciò che Tratto impara restano sul telefono. Niente pubblicità né tracker. Escono dal telefono solo le richieste che servono alle funzioni: la libreria di Google per la scrittura manda a Google dati tecnici sul proprio funzionamento, con un identificativo dell'installazione e mai ciò che scrivi (punto 2.A); le notizie, accese di serie, si scaricano dai siti delle testate, che vedono il tuo indirizzo IP (punto 2.E); il meteo, solo se lo attivi, manda a Open-Meteo la città che cerchi e le coordinate del luogo scelto o della tua posizione arrotondata a circa 1 km (punto 2.D). Se il backup di Android è attivo, impostazioni e dati appresi finiscono anche nel backup del tuo account Google (punto 4).
+        <strong>In breve:</strong> Tratto non ha server e allo sviluppatore non arriva nessun dato in automatico. Le app che usi, i contatti, ciò che scrivi e ciò che Tratto impara restano sul telefono. Niente pubblicità né tracker. Le richieste di rete di Tratto servono alle sue funzioni: la libreria di Google per la scrittura manda a Google dati tecnici sul proprio funzionamento, con un identificativo dell'installazione e mai ciò che scrivi (punto 2.A); le notizie, accese di serie, si scaricano dai siti delle testate, che vedono il tuo indirizzo IP (punto 2.E); il meteo, solo se lo attivi, manda a Open-Meteo la città che cerchi e le coordinate del luogo scelto o della tua posizione arrotondata a circa 1 km (punto 2.D). Il simbolo di emergenza può passare una bozza con la posizione all’app SMS, con il tuo consenso (punto 2.G). Se il backup di Android è attivo, impostazioni e dati appresi finiscono anche nel backup del tuo account Google (punto 4).
       </div>
 
       <section>
@@ -295,7 +295,7 @@
         <p>Se l'utente attiva la ricerca dei contatti nelle impostazioni di Tratto e concede i permessi di lettura contatti (<code>READ_CONTACTS</code>), Tratto interroga la rubrica di Android in locale:</p>
         <ul>
           <li>I nomi, i numeri, gli indirizzi email e i profili chat dei contatti sono letti in locale per visualizzare i risultati corrispondenti alle lettere disegnate. Le chiamate partono direttamente con il permesso <code>CALL_PHONE</code>, richiesto al primo utilizzo; se negato, si apre il tastierino. Le chat si aprono in WhatsApp o Telegram quando il contatto li usa, altrimenti negli SMS. Le email si aprono nell’app di posta.</li>
-          <li>Nessun contatto, numero di telefono o indirizzo viene memorizzato in modo permanente da Tratto, né inviato all'esterno del dispositivo. Se usi la firma per aprire un contatto, Tratto salva sul telefono solo la chiave interna con cui Android identifica quel contatto, per ricordarne la direzione; questo dato è escluso dai backup.</li>
+          <li>La ricerca nella rubrica non memorizza nomi, numeri di telefono o indirizzi. Se usi la firma per aprire un contatto, Tratto salva sul telefono solo la chiave interna con cui Android identifica quel contatto, per ricordarne la direzione; questo dato è escluso dai backup.</li>
         </ul>
 
         <h3>D. Servizio Meteo (Opzionale)</h3>
@@ -305,7 +305,7 @@
           <li>Ricerca della città (<code>https://geocoding-api.open-meteo.com</code>): il testo che scrivi e la lingua del telefono.</li>
           <li>Previsioni e qualità dell'aria, al massimo ogni 30 minuti con Tratto aperto e quando apri il meteo a schermo intero: le coordinate del luogo scelto (e delle città che aggiungi nel meteo a schermo intero), oppure la posizione arrotondata descritta sotto.</li>
           <li>Non viene inviato alcun identificativo del dispositivo (né IMEI, né Android ID, né indirizzo email o nome). Come ogni richiesta web, Open-Meteo riceve l'indirizzo IP e un'intestazione tecnica con la versione di Tratto e di Android.</li>
-          <li><strong>Posizione del telefono (facoltativa).</strong> Se scegli «Usa la mia posizione» e concedi il permesso di posizione approssimativa (<code>ACCESS_COARSE_LOCATION</code>), Tratto legge la posizione approssimativa del telefono al posto della città scelta a mano, solo mentre è aperto e mai in background. Le coordinate vengono arrotondate a circa 1 km prima di essere salvate sul telefono e inviate a Open-Meteo. Per mostrare il nome della città, Tratto passa le stesse coordinate arrotondate al servizio di geocodifica di sistema del telefono, che può inviarle al suo fornitore (su molti telefoni Google) e le tratta secondo la sua informativa. La posizione non viene inviata ad altri. Puoi tornare alla città scelta a mano o revocare il permesso in qualsiasi momento.</li>
+          <li><strong>Posizione per il meteo (facoltativa).</strong> Se scegli «Usa la mia posizione» e concedi il permesso di posizione approssimativa (<code>ACCESS_COARSE_LOCATION</code>), Tratto legge la posizione approssimativa del telefono al posto della città scelta a mano, solo mentre è aperto e mai in background. Le coordinate vengono arrotondate a circa 1 km prima di essere salvate sul telefono e inviate a Open-Meteo. Per mostrare il nome della città, Tratto passa le stesse coordinate arrotondate al servizio di geocodifica di sistema del telefono, che può inviarle al suo fornitore (su molti telefoni Google) e le tratta secondo la sua informativa. Puoi tornare alla città scelta a mano o revocare il permesso in qualsiasi momento.</li>
           <li><strong>Avviso pioggia (facoltativo, spento di base).</strong> Se accendi «Avviso pioggia» e concedi le notifiche (<code>POST_NOTIFICATIONS</code>), Tratto chiede a Open-Meteo, circa una volta all'ora e anche in background, la probabilità di pioggia delle prossime ore per le coordinate già salvate (città scelta o posizione arrotondata a circa 1 km). In background Tratto non legge mai la posizione del telefono. La notifica viene creata sul telefono; spegnendo l'interruttore o rimuovendo il meteo il controllo si ferma.</li>
         </ul>
 
@@ -327,6 +327,9 @@
       </section>
 
       <section>
+        <h3>G. Simbolo di emergenza (facoltativo)</h3>
+        <p>Tratto conserva solo sul telefono le impostazioni del simbolo di emergenza, il numero da comporre, i nomi e i numeri dei contatti scelti e il testo del messaggio. Questi dati sono esclusi dai backup e dal trasferimento su un altro dispositivo. Con il consenso dedicato e il permesso di Android, Tratto legge la posizione approssimativa per questa funzione solo mentre il foglio di emergenza è aperto e visibile, senza salvarla. Quando scegli un contatto nel foglio, Tratto passa la bozza, con la posizione se disponibile e autorizzata, all’app SMS, che può conservarla. Sei tu a inviare il messaggio o ad avviare la chiamata dal tastierino. Tratto non chiama né invia messaggi automaticamente e non è un servizio di soccorso.</p>
+
         <h2>3. Pubblicità e tracciamento</h2>
         <ul>
           <li><strong>Zero annunci:</strong> Tratto non contiene banner, interruzioni video o annunci sponsorizzati di alcun tipo.</li>
@@ -368,7 +371,7 @@
       <p>Tratto is an independent Android application. This privacy policy clearly explains how Tratto handles data on your device.</p>
 
       <div class="summary-card">
-        <strong>Summary:</strong> Tratto has no servers and no data reaches the developer automatically. The apps you use, your contacts, what you write and what Tratto learns stay on the phone. No ads, no trackers. Only the requests that features need leave the phone: Google's handwriting library sends Google technical data about its own operation, with an installation identifier and never what you write (point 2.A); the news, on by default, is downloaded from the publishers' sites, which see your IP address (point 2.E); the weather, only if you turn it on, sends Open-Meteo the city you search for and the coordinates of the chosen place or of your position rounded to about 1 km (point 2.D). If Android backup is on, settings and learned data are also stored in your Google account backup (point 4).
+        <strong>Summary:</strong> Tratto has no servers and no data reaches the developer automatically. The apps you use, your contacts, what you write and what Tratto learns stay on the phone. No ads, no trackers. Tratto makes network requests for its features: Google's handwriting library sends Google technical data about its own operation, with an installation identifier and never what you write (point 2.A); the news, on by default, is downloaded from the publishers' sites, which see your IP address (point 2.E); the weather, only if you turn it on, sends Open-Meteo the city you search for and the coordinates of the chosen place or of your position rounded to about 1 km (point 2.D). With your consent, the emergency symbol can hand a draft with your location to your SMS app (point 2.G). If Android backup is on, settings and learned data are also stored in your Google account backup (point 4).
       </div>
 
       <section>
@@ -407,7 +410,7 @@
         <p>If the user enables contact search in Tratto settings and grants the contact read permission (<code>READ_CONTACTS</code>), Tratto queries the Android system contacts provider locally:</p>
         <ul>
           <li>Contact names, phone numbers, email addresses and chat profiles are read locally to match handwritten letters. Calls start directly with <code>CALL_PHONE</code> permission, requested on first use; if denied, the dialer opens. Chats open in WhatsApp or Telegram when the contact uses them, otherwise in the SMS app. Emails open in the mail app.</li>
-          <li>No contacts, phone numbers, or addresses are permanently saved by Tratto or sent outside the device. If you open a contact with Signature, Tratto keeps on the phone only Android's internal key for that contact, to remember its direction; it is excluded from backups.</li>
+          <li>Contact search does not store names, numbers or addresses. If you open a contact with Signature, Tratto keeps on the phone only Android's internal key for that contact, to remember its direction; it is excluded from backups.</li>
         </ul>
 
         <h3>D. Weather Service (Optional)</h3>
@@ -417,7 +420,7 @@
           <li>City search (<code>https://geocoding-api.open-meteo.com</code>): the text you type and the phone's language.</li>
           <li>Forecasts and air quality, at most every 30 minutes while Tratto is open and when you open the full-screen weather: the coordinates of the chosen place (and of the cities you add in the full-screen weather), or the rounded position described below.</li>
           <li>Zero device identifiers (no IMEI, no Android ID, no email address, no name) are transmitted. Like any web request, Open-Meteo receives the IP address and a technical header with the Tratto and Android versions.</li>
-          <li><strong>Phone location (optional).</strong> If you choose “Use my location” and grant the approximate location permission (<code>ACCESS_COARSE_LOCATION</code>), Tratto reads the phone's approximate location instead of a city chosen by hand, only while it is open and never in the background. Coordinates are rounded to about 1 km before they are saved on the phone and sent to Open-Meteo. To show the city name, Tratto passes the same rounded coordinates to the phone's system geocoding service, which may send them to its provider (Google on many phones) and handles them under its own privacy policy. The location is not sent to anyone else. You can go back to a hand-picked city or revoke the permission at any time.</li>
+          <li><strong>Location for weather (optional).</strong> If you choose “Use my location” and grant the approximate location permission (<code>ACCESS_COARSE_LOCATION</code>), Tratto reads the phone's approximate location instead of a city chosen by hand, only while it is open and never in the background. Coordinates are rounded to about 1 km before they are saved on the phone and sent to Open-Meteo. To show the city name, Tratto passes the same rounded coordinates to the phone's system geocoding service, which may send them to its provider (Google on many phones) and handles them under its own privacy policy. You can go back to a hand-picked city or revoke the permission at any time.</li>
           <li><strong>Rain alert (optional, off by default).</strong> If you turn on “Rain alert” and allow notifications (<code>POST_NOTIFICATIONS</code>), Tratto asks Open-Meteo about once an hour, also in the background, for the chance of rain in the next hours at the coordinates already saved (the chosen city or the position rounded to about 1 km). In the background Tratto never reads the phone's location. The notification is created on the phone; turning the switch off or removing the weather stops the check.</li>
         </ul>
 
@@ -439,6 +442,9 @@
       </section>
 
       <section>
+        <h3>G. Emergency symbol (optional)</h3>
+        <p>Tratto keeps the emergency symbol settings, the number to dial, the selected contacts’ names and numbers, and the message text on the phone only. These data are excluded from backups and device transfers. With separate consent and Android permission, Tratto reads approximate location for this feature only while the emergency sheet is open and visible, without saving it. When you select a contact in the sheet, Tratto hands the draft, with the location if available and authorised, to your SMS app, which may retain it. You send the message or place the call from the dialler. Tratto does not make calls or send messages automatically and is not an emergency service.</p>
+
         <h2>3. Advertising and Tracking</h2>
         <ul>
           <li><strong>Zero Ads:</strong> Tratto contains no banner ads, interstitial video ads, or sponsored placements.</li>
